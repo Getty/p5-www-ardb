@@ -58,7 +58,7 @@ and hazards are in `.claude/rules/www-ardb-rules.md`.
 
 Only the release-manager commits; a worker leaves a commit-ready tree and a report.
 
-The agents carry their skills via `briefing.skills` (see `.claude/agents/`); the main
+The agents carry their skills via `skills:` (see `.claude/agents/`); the main
 agent delegates rather than loading them. The shared skills under `.claude/skills/`
 are **installed** from the Getty library by skilletor — they are not edited here.
 `www-ardb-core` is the one skill this repo owns: module map, the camelCase →

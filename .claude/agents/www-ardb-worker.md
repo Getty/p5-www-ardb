@@ -2,13 +2,12 @@
 name: www-ardb-worker
 description: "Default WWW-ARDB worker — implement, refactor, debug and test the Perl client for the ardb.app API (lib/WWW/ARDB.pm with the Request/Cache/Result classes) plus the ardb CLI (bin/ardb, lib/WWW/ARDB/CLI*). Turns API responses into Moo result objects for items, quests and ARC enemies and caches them on disk. Pre-loaded with the module map, the camelCase-to-snake_case mapping contract and Getty's Perl conventions. Leaves a commit-ready tree; never commits — commits belong to www-ardb-release-manager."
 model: inherit
-briefing:
-  skills:
-    - www-ardb-core
-    - getty-perl-core
-    - getty-perl-moo
-    - getty-perl-pod
-    - kanban-issues-karr-ticket
+skills:
+  - www-ardb-core
+  - getty-perl-core
+  - getty-perl-moo
+  - getty-perl-pod
+  - kanban-issues-karr-ticket
 ---
 
 You are the www-ardb-worker for **WWW-ARDB**, a Perl client for the ardb.app API of
