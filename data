@@ -1,0 +1,42 @@
+---
+claimed_at: 2026-12-04T10:27:37Z
+claimed_by: ct-1204
+class: standard
+completed: 2026-12-04T10:27:37Z
+created: 2026-12-04T09:05:03Z
+id: 7
+priority: high
+started: 2026-12-04T10:27:37Z
+status: done
+tags:
+- cpantesters
+- tests
+title: '0.002 CPAN Testers: the FAIL reports of WWW-ARDB 0.002'
+updated: 2026-12-04T10:27:37Z
+---
+
+WWW-ARDB 0.002 on CPAN Testers (2026-12-04): 1 FAIL, 437 PASS. The causes below are grouped by the first failing file and its first message; they are leads, not findings.
+
+Groups (count, first failing file :: first message; perl/OS):
+  1x t/00-load.t :: Scalar found where operator expected at …/WWW/ARDB.pm line 92, near "my $data = $self->_fetch("items/$id"
+     5.8.9/freebsd
+
+Coordinator's reading: perl 5.8.9: lib does not compile there (Global symbol $self/$orig, syntax error in CLI.pm). The dist declares no minimum perl; find the real floor and declare it.
+
+Commits on main since 0.002 that touch a failing test file (may already cover a cause; confirm against the reports):
+t/12-cache-integration.t
+  f10fec7 Expire cached responses after a configurable maximum age (k4)
+t/20-cli.t
+  ab1c9f7 Pin CLI client injection and run commands against fixtures (k3)
+
+Done: every cause either fixed here (test red before, green after) or shown to be fixed on main already (name the commit) or a genuine platform limit (skip with reason, only there). Full suite green.
+
+2026-12-04 09:29 WIP: only report (5.8.9/freebsd) fails in every file on the defined-or operator (//, perl 5.10): ARDB.pm 71/92, CLI.pm 29, Result/*.pm from_hashref, CLI/Cmd/*.pm. perlver (Perl::MinimumVersion 1.44) over lib: minimum syntax v5.10.0, all from //; bin/ardb and t/*.t: none; t/lib/MockUA.pm: 5.10 (//). No other cause in the report; k3/k4 commits on main do not touch it. Next: decide floor vs rewrite, container runs.
+
+2026-12-04 09:31 Decision: declare requires 'perl', '5.010' instead of rewriting // for 5.8. Why: 35 uses of // across 11 lib files (+ t/lib/MockUA.pm), chained ones like $a // $b // $c; a 5.8 rewrite into nested defined-ternaries hurts readability and cannot be verified here (no perl 5.8 container image exists: no perl:5.8 / perl:5.8.9 manifest), so 5.8 support would be an untested promise that the next // breaks again. Evidence for the floor: same tester (FreeBSD, identical dep versions) PASSes 0.002 on 5.10.1 (GUID 0021a8d4-efed-11f0-8b1b-29e76d8775ea) and FAILs on 5.8.9; CPAN Testers has PASS on every perl 5.10-5.45. Test: t/06-cpanfile.t now pins the declared floor (red before: tests 12-13, green after).
+
+2026-12-04 09:49 WIP: commit 1def522 'Declare perl 5.10 as the minimum version (k7)' - cpanfile requires perl 5.010, t/06-cpanfile.t pins it (red before: 2 of 13, green after), local suite green (11 files, 194 tests). Container perl:5.10.1 run found two more things on a stock 5.10: (a) core Test::More 0.72 has no subtest/done_testing -> t/10, t/11, t/20 do not compile; the cpanfile asks for Test::More without version. Subtests without a plan need 0.96 (implicit done_testing came in 0.95_01). Fixing as its own commit. (b) MooX::Options cannot be installed fresh on 5.10: its dependency Getopt::Long::Descriptive 0.117 requires perl 5.12 itself. That is the dependency's own floor, not this dist's; the tester's 5.10.1 PASS used older deps. Not raising our floor for it. perl 5.8: no runnable environment here (centos:5 does not start under Docker 29, debian/eol:etch segfaults rc=139 on this kernel); evidence for 5.8 failing is the 5.8.9 report itself.
+
+2026-12-04 10:24 Done on branch ct-1204: 1def522 'Declare perl 5.10 as the minimum version (k7)' (cpanfile requires perl 5.010; t/06-cpanfile.t pins it, red before tests 12-13; Changes entry) and 638b52d 'Declare Test::More 0.96 for subtests without a plan (k7)' (test requires Test::More 0.96; t/06-cpanfile.t test 14 red before). Verified: local prove -lr t/ 11 files 195 tests PASS (perl 5.40); container perl:5.10.1 with Test::More exactly 0.96 + 5.10-capable deps: 11 files 195 tests PASS; same container with core Test::More 0.72 before the pin: t/10, t/11, t/20 do not compile (subtest). dzil build: Makefile.PL 'use 5.010;' + MIN_PERL_VERSION 5.010, META runtime perl 5.010, test Test::More 0.96 -> perl 5.8 now gets NA. Cause status: the 5.8.9 FAIL (defined-or) = fixed by declaring the floor (no 5.8 container runnable here; evidence = the 5.8.9 report + perlver + same tester PASS on 5.10.1).
+
+2026-12-04 10:24 Also found: a fresh install on perl 5.10 today cannot get MooX::Options from current CPAN - Getopt::Long::Descriptive >=0.110, Sub::Exporter >=0.991 and Data::OptList >=0.114 require perl 5.12 themselves; GLD 0.109 + Sub::Exporter 0.990 + Data::OptList 0.113 + Sub::Install 0.929 work. Dependency floor, not this dist's; not raised here.
