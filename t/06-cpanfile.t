@@ -37,4 +37,13 @@ for my $module (sort keys %used) {
 
 ok(scalar(keys %used) > 5, 'found use statements in lib/ and bin/');
 
+# lib/ uses the defined-or operator (//) throughout, which perl 5.8 cannot
+# parse: the cpanfile has to declare perl 5.10 as the floor, so an older perl
+# reports NA instead of failing to compile the modules.
+my ($perl) = $root->child('cpanfile')->slurp_utf8
+    =~ /^\s*requires\s+'perl',\s*'([^']+)'/m;
+ok(defined $perl, 'cpanfile declares the minimum perl');
+cmp_ok(defined $perl ? $perl : 0, '>=', 5.010,
+    'minimum perl is at least 5.010, the defined-or operator lib/ uses');
+
 done_testing;

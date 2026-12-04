@@ -1,3 +1,5 @@
+requires 'perl', '5.010';
+
 requires 'Digest::MD5';
 requires 'HTTP::Request';
 requires 'JSON::MaybeXS';
