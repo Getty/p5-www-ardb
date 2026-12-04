@@ -46,4 +46,12 @@ ok(defined $perl, 'cpanfile declares the minimum perl');
 cmp_ok(defined $perl ? $perl : 0, '>=', 5.010,
     'minimum perl is at least 5.010, the defined-or operator lib/ uses');
 
+# The tests run subtests without a plan of their own; the implicit
+# done_testing() there arrived in Test::More 0.96. perl 5.10 ships 0.72,
+# which has neither subtest() nor done_testing(), so the version is declared.
+my ($test_more) = $root->child('cpanfile')->slurp_utf8
+    =~ /^\s*requires\s+'Test::More',\s*'([^']+)'/m;
+cmp_ok(defined $test_more ? $test_more : 0, '>=', 0.96,
+    'cpanfile asks for Test::More 0.96, the first with subtests without a plan');
+
 done_testing;

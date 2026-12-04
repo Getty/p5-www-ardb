@@ -14,5 +14,5 @@ requires 'namespace::clean';
 
 on test => sub {
     requires 'Capture::Tiny';
-    requires 'Test::More';
+    requires 'Test::More', '0.96';
 };
