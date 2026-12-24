@@ -2,7 +2,7 @@ requires 'perl', '5.012';
 
 requires 'Digest::MD5';
 requires 'HTTP::Request';
-requires 'JSON::MaybeXS';
+requires 'JSON::MaybeXS', '1.004000';
 requires 'LWP::UserAgent';
 requires 'Moo';
 requires 'MooX::Cmd', '1.002';
