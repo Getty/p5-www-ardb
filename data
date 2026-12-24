@@ -1,0 +1,20 @@
+---
+class: standard
+completed: 2026-12-24T00:52:51Z
+created: 2026-12-22T04:03:42Z
+id: 8
+priority: medium
+started: 2026-12-24T00:33:29Z
+status: done
+tags:
+- minimum-perl
+- release
+title: Raise the perl floor to 5.012, as MooX::Cmd requires it
+updated: 2026-12-24T00:52:51Z
+---
+
+cpanfile declares perl 5.010 and requires MooX::Cmd. MooX::Cmd main (p5-moox-cmd, next release 1.002) requires perl 5.012 by the maintainer's decision of 2026-12-22, so this dist cannot be installed on 5.10 once that is released.
+
+Done looks like: cpanfile, Changes and every other place that names the minimum say 5.012; the built META says the same; t/ passes on perl 5.12 (hub: bin/smoke --perl 5.12 p5-www-ardb).
+
+cpanfile perl 5.012 + MooX::Cmd 1.002, Changes, t/06-cpanfile.t (red before, green after). prove -lr t/ 196 pass; META perl 5.012; bin/smoke --perl 5.12 PASS. Uncommitted.
