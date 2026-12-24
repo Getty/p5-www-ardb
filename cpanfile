@@ -1,11 +1,11 @@
-requires 'perl', '5.010';
+requires 'perl', '5.012';
 
 requires 'Digest::MD5';
 requires 'HTTP::Request';
 requires 'JSON::MaybeXS';
 requires 'LWP::UserAgent';
 requires 'Moo';
-requires 'MooX::Cmd';
+requires 'MooX::Cmd', '1.002';
 requires 'MooX::Options';
 requires 'Path::Tiny';
 requires 'Types::Standard';
